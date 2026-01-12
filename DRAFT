@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>ABM Accounting Dictionary</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style>
+		:root {
+			--primary: #1b4965;
+			--accent: #ffb703;
+			--bg: #f7fafc;
+			--card: #ffffff;
+			--text-main: #1a202c;
+			--text-muted: #4a5568;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			background: var(--bg);
+			color: var(--text-main);
+			line-height: 1.6;
+		}
+
+		header {
+			background: linear-gradient(135deg, #1b4965, #2b7a78);
+			color: white;
+			padding: 2.5rem 1.5rem;
+			text-align: center;
+		}
+
+		header h1 {
+			margin: 0 0 0.5rem;
+			font-size: 2rem;
+		}
+
+		header p {
+			margin: 0.25rem 0;
+			color: #e2e8f0;
+		}
+
+		main {
+			max-width: 960px;
+			margin: 1.5rem auto 2rem;
+			padding: 0 1rem;
+		}
+
+		.intro-card {
+			background: var(--card);
+			padding: 1.5rem;
+			border-radius: 12px;
+			box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+			margin-bottom: 1.5rem;
+		}
+
+		.intro-card h2 {
+			margin-top: 0;
+			font-size: 1.25rem;
+		}
+
+		.badge {
+			display: inline-block;
+			background: rgba(255, 183, 3, 0.15);
+			color: #92400e;
+			padding: 0.2rem 0.6rem;
+			border-radius: 999px;
+			font-size: 0.8rem;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+		}
+
+		.az-nav {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+			margin: 1rem 0;
+		}
+
+		.az-nav a {
+			text-decoration: none;
+			font-size: 0.85rem;
+			padding: 0.3rem 0.5rem;
+			border-radius: 6px;
+			color: var(--primary);
+			border: 1px solid #cbd5f5;
+			background: white;
+		}
+
+		.az-nav a.disabled {
+			opacity: 0.3;
+			pointer-events: none;
+		}
+
+		.search-box {
+			margin: 1rem 0;
+			display: flex;
+			gap: 0.5rem;
+		}
+
+		.search-box input {
+			flex: 1;
+			padding: 0.6rem 0.8rem;
+			border-radius: 8px;
+			border: 1px solid #cbd5f5;
+			font-size: 0.95rem;
+		}
+
+		.search-box small {
+			color: var(--text-muted);
+			font-size: 0.75rem;
+			margin-top: 0.25rem;
+			display: block;
+		}
+
+		.letter-section {
+			margin-top: 2rem;
+		}
+
+		.letter-heading {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			margin-bottom: 0.5rem;
+		}
+
+		.letter-circle {
+			width: 32px;
+			height: 32px;
+			border-radius: 50%;
+			background: var(--primary);
+			color: white;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			font-weight: 700;
+		}
+
+		.term-card {
+			background: var(--card);
+			border-radius: 12px;
+			padding: 1rem 1.2rem;
+			margin-bottom: 0.75rem;
+			box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+		}
+
+		.term-title {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			margin-bottom: 0.25rem;
+		}
+
+		.term-name {
+			font-weight: 700;
+		}
+
+		.term-label {
+			font-size: 0.75rem;
+			color: var(--text-muted);
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+		}
+
+		.term-definition {
+			margin: 0.25rem 0;
+		}
+
+		.term-example {
+			font-size: 0.9rem;
+			color: var(--text-muted);
+		}
+
+		footer {
+			text-align: center;
+			font-size: 0.8rem;
+			color: var(--text-muted);
+			padding: 1.5rem 1rem 2rem;
+		}
+
+		@media (min-width: 768px) {
+			header h1 {
+				font-size: 2.4rem;
+			}
+		}
+	</style>
+</head>
+<body>
+<header>
+	<h1>ABM Accounting Dictionary</h1>
+	<p>Simple accounting terms explained for ABM students.</p>
+	<p>Made by an ABM student for fellow learners.</p>
+</header>
+
+<main>
+	<section class="intro-card">
+		<span class="badge">Student Project</span>
+		<h2>About this website</h2>
+		<p>
+			This mini dictionary was created to help ABM students quickly understand common accounting terms
+			using simple, student-friendly language.
+		</p>
+		<p><strong>How to use:</strong> Browse by letter or scroll, then read the definition and example under each term.</p>
+
+		<div class="az-nav">
+			<a href="#A">A</a>
+			<a href="#B">B</a>
+			<a href="#C">C</a>
+			<a href="#D" class="disabled">D</a>
+			<a href="#E" class="disabled">E</a>
+			<a href="#F" class="disabled">F</a>
+			<!-- Add more letters if you add more terms -->
+		</div>
+
+		<div class="search-box">
+			<input type="text" placeholder="(Optional) Type here to use Ctrl+F / Find on page">
+		</div>
+		<small>Tip: On a laptop, press <strong>Ctrl + F</strong> (or <strong>Cmd + F</strong> on Mac) to quickly find a word.</small>
+	</section>
+
+	<!-- A -->
+	<section id="A" class="letter-section">
+		<div class="letter-heading">
+			<div class="letter-circle">A</div>
+			<h2>Accounting terms that start with A</h2>
+		</div>
+
+		<div class="term-card">
+			<div class="term-title">
+				<span class="term-name">Asset</span>
+				<span class="term-label">Basic term</span>
+			</div>
+			<p class="term-definition">
+				Anything the business owns that has value and can be used to earn money.
+			</p>
+			<p class="term-example">
+				<strong>Example:</strong> Cash, equipment, and inventory are assets because the business owns and uses them.
+			</p>
+		</div>
+
+		<div class="term-card">
+			<div class="term-title">
+				<span class="term-name">Accounts Receivable</span>
+				<span class="term-label">Basic term</span>
+			</div>
+			<p class="term-definition">
+				Money that customers owe to the business for products or services already received but not yet paid.
+			</p>
+			<p class="term-example">
+				<strong>Example:</strong> If a customer buys now and promises to pay next month, the amount is recorded as accounts receivable.
+			</p>
+		</div>
+	</section>
+
+	<!-- B -->
+	<section id="B" class="letter-section">
+		<div class="letter-heading">
+			<div class="letter-circle">B</div>
+			<h2>Accounting terms that start with B</h2>
+		</div>
+
+		<div class="term-card">
+			<div class="term-title">
+				<span class="term-name">Balance Sheet</span>
+				<span class="term-label">Financial statement</span>
+			</div>
+			<p class="term-definition">
+				A financial statement that shows a company’s assets, liabilities, and equity at a specific date.
+			</p>
+			<p class="term-example">
+				<strong>Example:</strong> A balance sheet on December 31 shows what the business owns and owes on that date.
+			</p>
+		</div>
+
+		<div class="term-card">
+			<div class="term-title">
+				<span class="term-name">Bookkeeping</span>
+				<span class="term-label">Process</span>
+			</div>
+			<p class="term-definition">
+				The daily process of recording all money coming in and going out of the business.
+			</p>
+			<p class="term-example">
+				<strong>Example:</strong> Writing down sales, payments, and expenses in a record book is bookkeeping.
+			</p>
+		</div>
+	</section>
+
+	<!-- C -->
+ 	<section id="C" class="letter-section">
+		<div class="letter-heading">
+			<div class="letter-circle">C</div>
+			<h2>Accounting terms that start with C</h2>
+		</div>
+
+		<div class="term-card">
+			<div class="term-title">
+				<span class="term-name">Capital</span>
+				<span class="term-label">Equity</span>
+			</div>
+			<p class="term-definition">
+				The owner’s investment in the business. It is part of the owner’s equity.
+			</p>
+			<p class="term-example">
+				<strong>Example:</strong> When the owner puts ₱50,000 into the business bank account, that amount is capital.
+			</p>
+		</div>
+
+		<div class="term-card">
+			<div class="term-title">
+				<span class="term-name">Cost of Goods Sold (COGS)</span>
+				<span class="term-label">Income statement</span>
+			</div>
+			<p class="term-definition">
+				The direct cost of the products that a business sells, such as purchase cost or production cost.
+			</p>
+			<p class="term-example">
+				<strong>Example:</strong> If a store buys products for ₱10,000 and sells them, the ₱10,000 is part of COGS.
+			</p>
+		</div>
+	</section>
+
+	<!-- Add more sections for D, E, F, etc. if you have time -->
+
+</main>
+
+<footer>
+	<p>ABM Accounting Dictionary &middot; Student project</p>
+</footer>
+</body>
+</html>
